@@ -2,6 +2,13 @@
 using namespace std;
 
 int main(){
-  string s = "hilol";
-  cout << s.find("a");
+  stack<int> s;
+  for(int i = 0 ; i < 4 ; i++){
+    int e;
+    cin >> e;
+    s.emplace(e);
+  }
+  for(auto hehe:s){
+    cout << hehe << " ";
+  }
 }
