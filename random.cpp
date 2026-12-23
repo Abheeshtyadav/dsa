@@ -1,16 +1,46 @@
 #include<bits/stdc++.h>
 using namespace std;
-int main(){
-    map<char,int> mpp;
-    string s = "apple";
-    for(auto hehe:s){
-        mpp[hehe]++;
-    }
 
-    for(auto hehe:mpp){
-        cout << hehe.first << " " << hehe.second << endl ;
+class Solution {
+public:
+    bool isValid(string s) {
+        stack<char> st;
+        for(auto hehe:s){
+            if(hehe=='(' || hehe == '[' || hehe == '{'){
+                st.emplace(hehe);
+            }
+            else{
+                if(st.empty())
+                return false;
+            if(hehe == ')'){
+                if(st.top() == '(')
+                st.pop();
+                else
+                return false;
+            }
+            if(hehe == ']'){
+                if(st.top() == '[')
+                st.pop();
+                else
+                return false;
+            }
+                        if(hehe == '}'){
+                if(st.top() == '{')
+                st.pop();
+                else
+                return false;
+            }
+        }}
+        if(st.empty())
+        return true;
+        else
+        return false;
     }
-    if(mpp.find('p') != mpp.end()){
-        cout << "It appears " << mpp.find('p')->second;
-    }
+};
+
+int main(){
+    Solution SS;
+    string s = "()[]}";
+    cout << ( SS.isValid(s) ? "True lmao":"Nah nigga" ) << endl;
+
 }
