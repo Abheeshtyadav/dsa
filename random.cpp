@@ -1,8 +1,16 @@
 #include<bits/stdc++.h>
 using namespace std;
 int main(){
-    map<int , char> m{{3,'C'} , {5,'g'}};
-    if(m.find(3) != m.end()){
-        cout << m.
+    map<char,int> mpp;
+    string s = "apple";
+    for(auto hehe:s){
+        mpp[hehe]++;
+    }
+
+    for(auto hehe:mpp){
+        cout << hehe.first << " " << hehe.second << endl ;
+    }
+    if(mpp.find('p') != mpp.end()){
+        cout << "It appears " << mpp.find('p')->second;
     }
 }
